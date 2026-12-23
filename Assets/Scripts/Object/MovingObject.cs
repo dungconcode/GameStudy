@@ -1,0 +1,23 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class MovingObject : MonoBehaviour
+{
+    [SerializeField] private GameObject[] points;
+    private float speed = 2f;
+    private int currentPoint = 0;
+
+    private void Update()
+    {
+        if (Vector2.Distance(transform.position, points[currentPoint].transform.position) < 0.1f)
+        {
+            currentPoint++;
+            if (currentPoint >= points.Length)
+            {
+                currentPoint = 0;
+            }
+        }
+        transform.position = Vector2.MoveTowards(transform.position, points[currentPoint].transform.position, speed * Time.deltaTime);
+    }
+}
